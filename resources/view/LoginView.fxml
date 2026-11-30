@@ -24,14 +24,6 @@
         <Label text="Login to your banking account"
                style="-fx-text-fill: #64748b;"/>
 
-        <Label text="Login as"
-               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
-
-        <ComboBox fx:id="roleBox"
-                  promptText="Select your role"
-                  prefWidth="380"
-                  prefHeight="42"/>
-
         <Label text="Username"
                maxWidth="380"
                style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
@@ -44,11 +36,29 @@
                maxWidth="380"
                style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
 
-        <PasswordField fx:id="passwordField"
-                       promptText="Enter your password"
-                       prefHeight="45"/>
+        <HBox spacing="5" prefWidth="380">
+            <StackPane HBox.hgrow="ALWAYS">
+                <PasswordField fx:id="passwordField"
+                               promptText="Enter your password"
+                               prefHeight="45"
+                               maxWidth="Infinity"/>
 
-        <Button text="LOGIN"
+                <TextField fx:id="passwordVisibleField"
+                           promptText="Enter your password"
+                           prefHeight="45"
+                           visible="false"
+                           managed="false"
+                           maxWidth="Infinity"/>
+            </StackPane>
+
+            <Button fx:id="togglePasswordButton"
+                    text="Show"
+                    onAction="#togglePasswordVisibility"
+                    prefHeight="45"
+                    prefWidth="65"/>
+        </HBox>
+
+        <Button text="SIGN IN"
                 onAction="#handleLogin"
                 prefWidth="380"
                 prefHeight="45"
@@ -67,4 +77,3 @@
 
     </VBox>
 </AnchorPane>
-

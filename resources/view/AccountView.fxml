@@ -40,6 +40,10 @@
                 </columns>
             </TableView>
 
+            <Button text="Open New Account"
+                    onAction="#openNewAccount"
+                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-padding: 10 20;"/>
+
             <Button text="Back to Dashboard"
                     onAction="#goBack"
                     style="-fx-background-color: #172554; -fx-text-fill: white; -fx-padding: 10 20;"/>

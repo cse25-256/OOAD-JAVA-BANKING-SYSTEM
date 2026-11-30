@@ -3,6 +3,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -17,17 +18,46 @@ public class RegistrationController {
     @FXML private TextField addressField;
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
+    @FXML private TextField passwordVisibleField;
+    @FXML private Button togglePasswordButton;
 
     private final CustomerDAO customerDAO = new CustomerDAO();
 
     @FXML
-    private void handleRegister() {
+    public void initialize() {
+        passwordVisibleField.setManaged(false);
+        passwordVisibleField.setVisible(false);
+    }
 
+    @FXML
+    private void togglePasswordVisibility() {
+        if (passwordField.isVisible()) {
+            passwordVisibleField.setText(passwordField.getText());
+            passwordField.setVisible(false);
+            passwordField.setManaged(false);
+            passwordVisibleField.setVisible(true);
+            passwordVisibleField.setManaged(true);
+            togglePasswordButton.setText("Hide");
+        } else {
+            passwordField.setText(passwordVisibleField.getText());
+            passwordVisibleField.setVisible(false);
+            passwordVisibleField.setManaged(false);
+            passwordField.setVisible(true);
+            passwordField.setManaged(true);
+            togglePasswordButton.setText("Show");
+        }
+    }
+
+    @FXML
+    private void handleRegister() {
         String customerID = customerIdField.getText().trim();
         String fullName = fullNameField.getText().trim();
         String address = addressField.getText().trim();
         String username = usernameField.getText().trim();
-        String password = passwordField.getText();
+
+        String password = passwordField.isVisible()
+                ? passwordField.getText()
+                : passwordVisibleField.getText();
 
         if (customerID.isEmpty() || fullName.isEmpty()
                 || address.isEmpty() || username.isEmpty()
@@ -68,6 +98,7 @@ public class RegistrationController {
             addressField.clear();
             usernameField.clear();
             passwordField.clear();
+            passwordVisibleField.clear();
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -80,8 +111,7 @@ public class RegistrationController {
     private void backToLogin() {
         try {
             Parent root = FXMLLoader.load(
-                    getClass().getResource("/view/LoginView.fxml")
-            );
+                    getClass().getResource("/view/LoginView.fxml"));
 
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(new Scene(root));

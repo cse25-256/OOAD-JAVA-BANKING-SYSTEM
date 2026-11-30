@@ -13,7 +13,7 @@
           spacing="12"
           prefWidth="400"
           AnchorPane.leftAnchor="250"
-          AnchorPane.topAnchor="45">
+          AnchorPane.topAnchor="35">
 
         <Label text="APEX BANK"
                style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #172554;"/>
@@ -57,9 +57,27 @@
                maxWidth="400"
                style="-fx-font-weight: bold;"/>
 
-        <PasswordField fx:id="passwordField"
-                       promptText="Create a password"
-                       prefHeight="40"/>
+        <HBox spacing="5" prefWidth="400">
+            <StackPane HBox.hgrow="ALWAYS">
+                <PasswordField fx:id="passwordField"
+                               promptText="Create a password"
+                               prefHeight="40"
+                               maxWidth="Infinity"/>
+
+                <TextField fx:id="passwordVisibleField"
+                           promptText="Create a password"
+                           prefHeight="40"
+                           visible="false"
+                           managed="false"
+                           maxWidth="Infinity"/>
+            </StackPane>
+
+            <Button fx:id="togglePasswordButton"
+                    text="Show"
+                    onAction="#togglePasswordVisibility"
+                    prefHeight="40"
+                    prefWidth="65"/>
+        </HBox>
 
         <Button text="REGISTER"
                 onAction="#handleRegister"

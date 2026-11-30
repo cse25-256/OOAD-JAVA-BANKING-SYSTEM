@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
+<BorderPane xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="DashboardController"
             prefWidth="1100" prefHeight="700"
@@ -14,7 +14,7 @@
             <Label text="APEX BANK"
                    style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label text="Welcome, Customer"
+            <Label fx:id="welcomeLabel" text="Welcome"
                    style="-fx-text-fill: white; -fx-font-size: 15px;"/>
         </HBox>
     </top>
@@ -22,70 +22,65 @@
     <left>
         <VBox spacing="18" prefWidth="200"
               style="-fx-background-color: #1e3a8a; -fx-padding: 25;">
-
             <Button text="Dashboard" maxWidth="Infinity"
                     onAction="#openDashboard"/>
-
             <Button text="My Accounts" maxWidth="Infinity"
                     onAction="#openAccounts"/>
-
             <Button text="Transfer Money" maxWidth="Infinity"
                     onAction="#openTransfer"/>
-
             <Button text="Transactions" maxWidth="Infinity"
                     onAction="#openTransactions"/>
-
             <Button text="Profile" maxWidth="Infinity"
                     onAction="#openProfile"/>
-
             <Button text="Logout" maxWidth="Infinity"
                     onAction="#logout"/>
-
         </VBox>
     </left>
 
     <center>
-        <VBox spacing="25" style="-fx-padding: 35;">
-            <Label text="Dashboard"
-                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #f4f6fb; -fx-background-color: #f4f6fb;">
+            <content>
+                <VBox spacing="25" style="-fx-padding: 35;">
 
-            <HBox spacing="20">
-                <VBox spacing="12" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12;">
-                    <Label text="Total Balance"/>
-                    <Label text="P 25,000.00"
-                           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                    <Label text="Dashboard"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="20">
+                        <VBox spacing="12" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12;">
+                            <Label text="Total Balance"/>
+                            <Label fx:id="balanceLabel" text="P 0.00"
+                                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                        </VBox>
+
+                        <VBox spacing="12" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12;">
+                            <Label text="Active Accounts"/>
+                            <Label fx:id="accountCountLabel" text="0"
+                                   style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Quick Actions"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="15">
+                        <Button text="Deposit Money" prefHeight="45"
+                                onAction="#depositMoney"/>
+                        <Button text="Withdraw Money" prefHeight="45"
+                                onAction="#withdrawMoney"/>
+                        <Button text="Transfer Money" prefHeight="45"
+                                onAction="#openTransfer"/>
+                    </HBox>
+
+                    <Label text="Account transactions are available under Transactions."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #475569;"/>
+
                 </VBox>
-
-                <VBox spacing="12" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12;">
-                    <Label text="Active Accounts"/>
-                    <Label text="2"
-                           style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
-                </VBox>
-            </HBox>
-
-            <Label text="Quick Actions"
-                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-
-            <HBox spacing="15">
-                <Button text="Deposit Money" prefHeight="45"/>
-                <Button text="Withdraw Money" prefHeight="45"/>
-                <Button text="Transfer Money" prefHeight="45"/>
-            </HBox>
-
-            <Label text="Recent Transactions"
-                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-
-            <TableView prefHeight="220">
-                <columns>
-                    <TableColumn text="Transaction" prefWidth="150"/>
-                    <TableColumn text="Date" prefWidth="150"/>
-                    <TableColumn text="Amount" prefWidth="150"/>
-                    <TableColumn text="Status" prefWidth="120"/>
-                </columns>
-            </TableView>
-        </VBox>
+            </content>
+        </ScrollPane>
     </center>
 
 </BorderPane>
