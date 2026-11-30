@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="AccountController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: #f4f6fa;">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #172554;">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+            <Label text="APEX BANK"
+                   style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="My Accounts"
+                   style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <Label text="Account Overview"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="accountsTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="accountNumberColumn" text="Account Number" prefWidth="200"/>
+                    <TableColumn fx:id="accountTypeColumn" text="Account Type" prefWidth="180"/>
+                    <TableColumn fx:id="balanceColumn" text="Balance (BWP)" prefWidth="180"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <Button text="Back to Dashboard"
+                    onAction="#goBack"
+                    style="-fx-background-color: #172554; -fx-text-fill: white; -fx-padding: 10 20;"/>
+        </VBox>
+    </center>
+
+</BorderPane>

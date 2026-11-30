@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="RegistrationController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: #f4f6fb;">
+
+    <VBox alignment="CENTER"
+          spacing="12"
+          prefWidth="400"
+          AnchorPane.leftAnchor="250"
+          AnchorPane.topAnchor="45">
+
+        <Label text="APEX BANK"
+               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #172554;"/>
+
+        <Label text="Create Your Account"
+               style="-fx-font-size: 21px; -fx-text-fill: #334155;"/>
+
+        <Label text="Customer ID"
+               maxWidth="400"
+               style="-fx-font-weight: bold;"/>
+
+        <TextField fx:id="customerIdField"
+                   promptText="Enter customer ID"
+                   prefHeight="40"/>
+
+        <Label text="Full Name"
+               maxWidth="400"
+               style="-fx-font-weight: bold;"/>
+
+        <TextField fx:id="fullNameField"
+                   promptText="Enter your full name"
+                   prefHeight="40"/>
+
+        <Label text="Address"
+               maxWidth="400"
+               style="-fx-font-weight: bold;"/>
+
+        <TextField fx:id="addressField"
+                   promptText="Enter your address"
+                   prefHeight="40"/>
+
+        <Label text="Username"
+               maxWidth="400"
+               style="-fx-font-weight: bold;"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Choose a username"
+                   prefHeight="40"/>
+
+        <Label text="Password"
+               maxWidth="400"
+               style="-fx-font-weight: bold;"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Create a password"
+                       prefHeight="40"/>
+
+        <Button text="REGISTER"
+                onAction="#handleRegister"
+                prefWidth="400"
+                prefHeight="43"
+                style="-fx-background-color: #1e3a8a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+
+        <Hyperlink text="Back to Login"
+                   onAction="#backToLogin"/>
+
+    </VBox>
+</AnchorPane>

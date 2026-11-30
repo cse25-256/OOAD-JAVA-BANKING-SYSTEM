@@ -14,17 +14,9 @@ public class SavingsAccount extends Account
     }
 
     @Override
-    public void withdraw(double amount) {
-
-        if (amount > 0 && amount <= getBalance()) {
-
-            setBalance(getBalance() - amount);
-
-            System.out.println("Savings withdrawal successful.");
-
-        } else {
-            System.out.println("Insufficient funds or invalid amount.");
-        }
+    public boolean withdraw(double amount) {
+        System.out.println("Savings account withdrawals are not allowed.");
+        return false;
     }
 
     @Override

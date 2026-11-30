@@ -50,16 +50,19 @@ public void openAccount(Customer customer, Account account) {
 
     public void withdrawFunds(Account account, double amount) {
 
-        if (account != null && amount > 0
-                && amount <= account.getBalance()) {
+        if (account != null && amount > 0) {
 
-            account.withdraw(amount);
+            boolean successful = account.withdraw(amount);
 
-            recordTransaction(account, "Withdrawal", amount,
-                              "Funds withdrawn");
+            if (successful) {
+                recordTransaction(account, "Withdrawal", amount,
+                        "Funds withdrawn");
+            } else {
+                System.out.println("Withdrawal unsuccessful.");
+            }
 
         } else {
-            System.out.println("Withdrawal unsuccessful.");
+            System.out.println("Invalid account or withdrawal amount.");
         }
     }
 

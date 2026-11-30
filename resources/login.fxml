@@ -1,0 +1,36 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <center>
+        <VBox alignment="CENTER" spacing="18">
+            <padding>
+                <Insets top="40" right="50" bottom="40" left="50"/>
+            </padding>
+
+            <Label text="APEX BANK"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+
+            <Label text="Banking Beyond Limits"
+                   style="-fx-font-size: 14px;"/>
+
+            <Label text="Welcome Back"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <TextField promptText="Username" maxWidth="300"/>
+
+            <PasswordField promptText="Password" maxWidth="300"/>
+
+            <Button text="LOGIN" prefWidth="300"/>
+
+            <Hyperlink text="Forgot Password?"/>
+        </VBox>
+    </center>
+
+</BorderPane>

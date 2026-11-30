@@ -18,16 +18,26 @@ public class ChequeAccount extends Account {
     }
 
     @Override
-    public void withdraw(double amount) {
+    public boolean withdraw(double amount) {
 
         if (amount > 0 && amount <= getBalance()) {
 
             setBalance(getBalance() - amount);
 
             System.out.println("Cheque withdrawal successful.");
+            return true;
 
         } else {
             System.out.println("Insufficient funds or invalid amount.");
+            return false;
         }
     }
+    public String getEmployerName() {
+        return employerName;
+    }
+
+    public String getCompanyAddress() {
+        return companyAddress;
+    }
+
 }

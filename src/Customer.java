@@ -44,4 +44,24 @@ public class Customer {
                "\nAddress: " + address +
                "\nUsername: " + username;
     }
+
+    public String getCustomerID() {
+        return customerID;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
 }

@@ -31,4 +31,24 @@ public class Transaction {
                "\nDate: " + transactionDate +
                "\nDescription: " + description;
     }
+
+    public String getTransactionID() {
+        return transactionID;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public LocalDate getTransactionDate() {
+        return transactionDate;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }

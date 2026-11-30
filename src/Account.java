@@ -31,7 +31,7 @@ public abstract class Account {
         }
     }
 
-    public abstract void withdraw(double amount);
+    public abstract boolean withdraw(double amount);
 
     public double getBalance() {
         return balance;
@@ -44,4 +44,20 @@ public abstract class Account {
     protected void setBalance(double balance) {
         this.balance = balance;
     }
+    public LocalDate getDateOpened() {
+        return dateOpened;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public String getBranch() {
+        return branch;
+    }
+
+    public Customer getOwner() {
+        return owner;
+    }
+
 }

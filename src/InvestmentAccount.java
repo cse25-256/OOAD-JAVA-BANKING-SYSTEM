@@ -18,16 +18,18 @@ public class InvestmentAccount extends Account
     }
 
     @Override
-    public void withdraw(double amount) {
+    public boolean withdraw(double amount) {
 
         if (amount > 0 && amount <= getBalance()) {
 
             setBalance(getBalance() - amount);
 
             System.out.println("Investment withdrawal successful.");
+            return true;
 
         } else {
             System.out.println("Insufficient funds or invalid amount.");
+            return false;
         }
     }
 
@@ -41,4 +43,8 @@ public class InvestmentAccount extends Account
 
         return amount >= minimumDeposit;
     }
+    public double getMonthlyInterestRate() {
+        return monthlyInterestRate;
+    }
+
 }
