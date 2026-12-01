@@ -1,18 +1,38 @@
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.UUID;
-
 public class BankingService {
 
+    // Register a new customer
     public void registerCustomer(Customer customer) {
-        if (customer != null) {
+        if (customer == null) {
+            throw new IllegalArgumentException(
+                    "Customer information is required.");
+        }
+
+        try {
+            new CustomerDAO().save(customer);
             System.out.println(customer.register());
+        } catch (java.sql.SQLException e) {
+            throw new IllegalStateException(
+                    "Could not save customer registration.", e);
         }
     }
 
+    // Authenticate customer during login
+    public Customer authenticateCustomer(String username, String password)
+            throws java.sql.SQLException {
+
+        Customer customer =
+                new CustomerDAO().findByUsername(username);
+
+        if (customer != null && PasswordUtil.verifyPassword(
+                password, customer.getPasswordHash())) {
+            return customer;
+        }
+
+        return null;
+    }
+
+    // Open a new bank account
     public void openAccount(Customer customer, Account account) {
         if (customer == null || account == null) {
             return;
@@ -28,12 +48,13 @@ public class BankingService {
             new AccountDAO().save(account);
             customer.openAccount(account);
             System.out.println("Account opened successfully.");
-        } catch (SQLException e) {
+        } catch (java.sql.SQLException e) {
             throw new IllegalStateException(
                     "Could not save the account.", e);
         }
     }
 
+    // Deposit money
     public void depositFunds(Account account, double amount) {
         validateAccountAndAmount(account, amount);
 
@@ -45,6 +66,7 @@ public class BankingService {
         account.setBalance(newBalance);
     }
 
+    // Withdraw money
     public boolean withdrawFunds(Account account, double amount) {
         validateAccountAndAmount(account, amount);
 
@@ -54,8 +76,7 @@ public class BankingService {
         }
 
         if (amount > account.getBalance()) {
-            throw new IllegalArgumentException(
-                    "Insufficient funds.");
+            throw new IllegalArgumentException("Insufficient funds.");
         }
 
         double newBalance = account.getBalance() - amount;
@@ -67,9 +88,11 @@ public class BankingService {
         return true;
     }
 
+    // Validate account and amount
     private void validateAccountAndAmount(Account account, double amount) {
         if (account == null) {
-            throw new IllegalArgumentException("Please select an account.");
+            throw new IllegalArgumentException(
+                    "Please select an account.");
         }
 
         if (!Double.isFinite(amount) || amount <= 0) {
@@ -78,63 +101,28 @@ public class BankingService {
         }
     }
 
+    // Save transactions through TransactionDAO
     private void saveTransaction(Account account,
                                  double newBalance,
                                  String type,
                                  double amount,
                                  String description) {
 
-        String updateSQL = """
-            UPDATE accounts
-            SET balance = ?
-            WHERE account_number = ?
-        """;
-
-        String insertSQL = """
-            INSERT INTO transactions
-            (transaction_id, account_number, transaction_type,
-             amount, transaction_date, description)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """;
-
-        try (Connection connection = Database.getConnection()) {
-            connection.setAutoCommit(false);
-
-            try {
-                try (PreparedStatement update =
-                             connection.prepareStatement(updateSQL)) {
-                    update.setDouble(1, newBalance);
-                    update.setString(2, account.getAccountNumber());
-
-                    if (update.executeUpdate() != 1) {
-                        throw new SQLException("Account was not found.");
-                    }
-                }
-
-                try (PreparedStatement insert =
-                             connection.prepareStatement(insertSQL)) {
-                    insert.setString(1, UUID.randomUUID().toString());
-                    insert.setString(2, account.getAccountNumber());
-                    insert.setString(3, type);
-                    insert.setDouble(4, amount);
-                    insert.setString(5, LocalDate.now().toString());
-                    insert.setString(6, description);
-                    insert.executeUpdate();
-                }
-
-                connection.commit();
-
-            } catch (SQLException e) {
-                connection.rollback();
-                throw e;
-            }
-
-        } catch (SQLException e) {
+        try {
+            new TransactionDAO().saveTransaction(
+                    account.getAccountNumber(),
+                    newBalance,
+                    type,
+                    amount,
+                    description
+            );
+        } catch (java.sql.SQLException e) {
             throw new IllegalStateException(
                     "Could not save the banking transaction.", e);
         }
     }
 
+    // Process monthly interest
     public void processMonthlyInterest(Account account) {
         if (account instanceof InterestBearing interestAccount) {
             double interest = interestAccount.calculateMonthlyInterest();
@@ -150,6 +138,7 @@ public class BankingService {
         }
     }
 
+    // Get transaction history
     public java.util.List<Transaction> getTransactionHistory(Account account) {
         if (account == null) {
             return java.util.List.of();
@@ -163,5 +152,4 @@ public class BankingService {
                     "Could not load transaction history.", e);
         }
     }
-
 }

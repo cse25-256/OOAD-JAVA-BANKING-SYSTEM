@@ -1,3 +1,4 @@
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -17,6 +18,8 @@ public class LoginController {
     @FXML private PasswordField passwordField;
     @FXML private TextField passwordVisibleField;
     @FXML private Button togglePasswordButton;
+
+    private final BankingService bankingService = new BankingService();
 
     @FXML
     public void initialize() {
@@ -58,12 +61,10 @@ public class LoginController {
         }
 
         try {
-            CustomerDAO customerDAO = new CustomerDAO();
-            Customer customer = customerDAO.findByUsername(username);
+            Customer customer =
+                    bankingService.authenticateCustomer(username, password);
 
-            if (customer != null && PasswordUtil.verifyPassword(
-                    password, customer.getPasswordHash())) {
-
+            if (customer != null) {
                 Session.setCurrentCustomer(customer);
 
                 Parent root = FXMLLoader.load(

@@ -1,3 +1,4 @@
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -22,6 +23,7 @@ public class RegistrationController {
     @FXML private Button togglePasswordButton;
 
     private final CustomerDAO customerDAO = new CustomerDAO();
+    private final BankingService bankingService = new BankingService();
 
     @FXML
     public void initialize() {
@@ -84,11 +86,14 @@ public class RegistrationController {
             String passwordHash = PasswordUtil.hashPassword(password);
 
             Customer customer = new Customer(
-                    customerID, fullName, address,
-                    username, passwordHash
+                    customerID,
+                    fullName,
+                    address,
+                    username,
+                    passwordHash
             );
 
-            customerDAO.save(customer);
+            bankingService.registerCustomer(customer);
 
             showAlert("Registration Successful",
                     "Your customer account has been saved successfully.");
@@ -101,6 +106,10 @@ public class RegistrationController {
             passwordVisibleField.clear();
 
         } catch (SQLException e) {
+            e.printStackTrace();
+            showAlert("Database Error",
+                    "Could not check your registration details.");
+        } catch (IllegalStateException e) {
             e.printStackTrace();
             showAlert("Database Error",
                     "Could not save your registration. Please try again.");
@@ -120,7 +129,8 @@ public class RegistrationController {
 
         } catch (IOException e) {
             e.printStackTrace();
-            showAlert("Error", "Could not return to the login screen.");
+            showAlert("Error",
+                    "Could not return to the login screen.");
         }
     }
 
