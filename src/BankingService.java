@@ -138,7 +138,15 @@ public class BankingService {
     public void processMonthlyInterest(Account account) {
         if (account instanceof InterestBearing interestAccount) {
             double interest = interestAccount.calculateMonthlyInterest();
-            depositFunds(account, interest);
+
+            if (interest > 0 && Double.isFinite(interest)) {
+                double newBalance = account.getBalance() + interest;
+
+                saveTransaction(account, newBalance, "Interest",
+                        interest, "Monthly interest credited");
+
+                account.setBalance(newBalance);
+            }
         }
     }
 

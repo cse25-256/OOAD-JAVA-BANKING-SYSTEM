@@ -172,7 +172,7 @@ public class AccountController {
             case "Investment":
                 newAccount = new InvestmentAccount(
                         accountNumber, amount, LocalDate.now(),
-                        "Active", "Gaborone", customer, 0.005);
+                        "Active", "Gaborone", customer, 0.05);
                 break;
 
             default:
